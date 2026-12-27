@@ -51,6 +51,7 @@ Lean 4.37.1 and Mathlib v4.37.1. The last step prints the axioms of the theorem.
 | `#print axioms` | `propext`, `Classical.choice`, `Quot.sound` |
 | `leanchecker` on each file | no errors |
 | [`nanoda`](https://github.com/ammkrn/nanoda_lib) 0.4.31, a checker independent of Lean, on the exported theorem | 20,415 declarations, no errors |
+| [Prove2Me](https://prove2.me/theorems/5ebaa442-d07c-54ff-a917-f74a28797a54), the same proof in one file for Lean 4.33.1 | accepted |
 
 ## What is not known to us
 
