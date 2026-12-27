@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+    paths: ['**.lean', 'lakefile.toml', 'lake-manifest.json', 'lean-toolchain', '.github/workflows/ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+      - name: No sorry, standard axioms only
+        run: |
+          ! grep -rnw --include='*.lean' -e sorry -e native_decide CyclicFlats
+          echo 'import CyclicFlats
+          #print axioms CyclicFlats.exists_matroid_cyclicFlats_orderIso_Icc' > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.txt
+          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" /tmp/ax.txt
