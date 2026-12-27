@@ -21,7 +21,7 @@ This statement, in [`CyclicFlats/Check.lean`](CyclicFlats/Check.lean), uses only
 
 The ground set is countable, and each point has a position in [0,1). A set is small if its density tends to 0. A recursion of length continuum builds a family of sets, called pieces, on intervals with ends in [0,1]. Two properties matter: pieces that agree up to small sets are equal, and any two sets I ⊆ X can be compared with a finite chain of pieces from 0 to 1. A base is a set that follows such a chain up to small sets and has, in a suitable sense, the same size. The cyclic flats of the resulting matroid are the sets F_t of all points with position below t, for t in [0,1].
 
-The proof on paper is in [`paper/PROOF.md`](paper/PROOF.md).
+The proof on paper is in [`paper/cyclic-flats.pdf`](paper/cyclic-flats.pdf) (11 pages, [source](paper/cyclic-flats.tex)).
 
 | File | Content | Section on paper |
 |---|---|---|
